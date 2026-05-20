@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security Tool</title>
+</head>
+<body>
+    <h1>Security Tool Result</h1>
+    <div id="output"></div>
+    <script>
+        const SecurityScanner = {
+            checkInput: function(input) { return input.length > 0; },
+            checkStrength: function(password) { return password.length >= 8; },
+            compareIDs: function(id1, id2) { return id1 === id2; },
+            runAllChecks: function(data) {
+                return {
+                    inputSafe: this.checkInput(data.input),
+                    isStrong: this.checkStrength(data.password),
+                    isMatch: this.compareIDs(data.id1, data.id2)
+                };
+            }
+        };
+
+        const userData = { input: "sample_data", password: "securePassword123", id1: "A123", id2: "A123" };
+        const report = SecurityScanner.runAllChecks(userData);
+        document.getElementById("output").innerText = JSON.stringify(report, null, 2);
+    </script>
+</body>
